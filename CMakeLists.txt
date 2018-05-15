@@ -3,7 +3,7 @@ cmake_minimum_required (VERSION 2.6)
 project("PerfUtils")
 set(PerfUtils_VERSION_MAJOR 0)
 set(PerfUtils_VERSION_MINOR 1)
-set(PerfUtils_VERSION_PATH 0)
+set(PerfUtils_VERSION_PATCH 0)
 set(PerfUtils_VERSION_TWEAK 0)
 
 # List Headers
