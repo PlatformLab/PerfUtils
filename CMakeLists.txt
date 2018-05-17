@@ -1,6 +1,6 @@
 cmake_minimum_required (VERSION 3.7)
 
-project(PerfUtils VERSION 0.1.0.0 LANGUAGES CXX C)
+project(PerfUtils VERSION 0.1.0 LANGUAGES CXX C)
 
 ################################################################################
 ## Target Definiton ############################################################
@@ -14,21 +14,74 @@ add_library(PerfUtils
     src/Util.cc
     cwrapper/timetrace_wrapper.cc
     cwrapper/cycles_wrapper.cc
-    )
+)
 target_include_directories(PerfUtils 
     PRIVATE src cwrappers
-    )
+)
 target_compile_definitions(PerfUtils
-    PRIVATE NDEBUG)
+    PRIVATE NDEBUG
+)
 target_compile_options(PerfUtils
     PRIVATE -O3
+)
+set_target_properties(PerfUtils
+    PROPERTIES VERSION ${PerfUtils_VERSION}
 )
 
 ################################################################################
 ## Install & Config ############################################################
 ################################################################################
-install(TARGETS PerfUtils DESTINATION lib)
-install(FILES ${PerfUtils_HEADERS} DESTINATION include/PerfUtils)
+install(TARGETS PerfUtils EXPORT PerfUtilsTargets 
+    LIBRARY DESTINATION lib
+    ARCHIVE DESTINATION lib
+)
+install(
+    FILES
+        src/Atomic.h
+        src/CacheTrace.h
+        src/Cycles.h
+        src/Initialize.h
+        src/mkdir.h
+        src/Stats.h
+        src/TimeTrace.h
+        src/Util.h
+        cwrapper/cycles_wrapper.h
+        cwrapper/timetrace_wrapper.h
+    DESTINATION
+        include/PerfUtils
+)
+
+include(CMakePackageConfigHelpers)
+write_basic_package_version_file(
+    "${CMAKE_CURRENT_BINARY_DIR}/PerfUtils/PerfUtilsConfigVersion.cmake"
+    VERSION ${PerfUtils_VERSION}
+    COMPATIBILITY ExactVersion
+)
+
+export(EXPORT PerfUtilsTargets
+    FILE "${CMAKE_CURRENT_BINARY_DIR}/PerfUtils/PerfUtilsTargets.cmake"
+    NAMESPACE PerfUtils::
+)
+configure_file(cmake/PerfUtilsConfig.cmake
+    "${CMAKE_CURRENT_BINARY_DIR}/PerfUtils/PerfUtilsConfig.cmake"
+    COPYONLY
+)
+set(ConfigPackageLocation lib/cmake/PerfUtils)
+install(EXPORT PerfUtilsTargets
+    FILE
+        PerfUtilsTargets.cmake
+    NAMESPACE
+        PerfUtils::
+    DESTINATION
+        ${ConfigPackageLocation}
+)
+install(
+    FILES
+        cmake/PerfUtilsConfig.cmake
+        "${CMAKE_CURRENT_BINARY_DIR}/PerfUtils/PerfUtilsConfigVersion.cmake"
+    DESTINATION
+        ${ConfigPackageLocation}
+)
 
 ################################################################################
 ## Tests #######################################################################
