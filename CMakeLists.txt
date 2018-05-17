@@ -1,10 +1,6 @@
-cmake_minimum_required (VERSION 2.6)
+cmake_minimum_required (VERSION 3.7)
 
-project("PerfUtils")
-set(PerfUtils_VERSION_MAJOR 0)
-set(PerfUtils_VERSION_MINOR 1)
-set(PerfUtils_VERSION_PATCH 0)
-set(PerfUtils_VERSION_TWEAK 0)
+project(PerfUtils VERSION 0.1.0.0 LANGUAGES CXX C)
 
 # List Headers
 set(PerfUtils_HEADERS src/Atomic.h
