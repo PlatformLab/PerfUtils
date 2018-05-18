@@ -24,8 +24,12 @@ target_compile_definitions(PerfUtils
 target_compile_options(PerfUtils
     PRIVATE -O3
 )
-set_target_properties(PerfUtils
-    PROPERTIES VERSION ${PerfUtils_VERSION}
+target_compile_features(PerfUtils
+    PUBLIC
+        cxx_std_11
+)
+set_target_properties(PerfUtils PROPERTIES
+    VERSION ${PerfUtils_VERSION}
 )
 
 ################################################################################
@@ -93,6 +97,7 @@ target_link_libraries(TimeTraceTest PerfUtils)
 add_test(TimeTraceTest TimeTraceTest)
 
 add_executable(timetrace_wrapper_test cwrapper/timetrace_wrapper_test.c)
+target_compile_features(timetrace_wrapper_test PRIVATE c_std_99)
 target_link_libraries(timetrace_wrapper_test PerfUtils)
 add_test(timetrace_wrapper_test timetrace_wrapper_test)
 
